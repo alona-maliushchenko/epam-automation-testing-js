@@ -10,5 +10,11 @@ class HomePage extends Page {
     get burgerMenu(){
         return $('.hamburger-menu-ui');
     }
+    get navigationMenu() {
+        return $('div.os-content');
+    }
+    get navigationLinks() {
+        return this.navigationMenu.$$('.hamburger-menu__item.item--collapsed');
+    }
 }
 module.exports = new HomePage();
