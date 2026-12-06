@@ -11,8 +11,8 @@ describe('EPAM Home page', () => {
 
     it('should open and close the burger menu', async () => {
         await HomePage.open();
+        await HomePage.burgerMenu.click();
+        await HomePage.burgerMenu.click();
         await expect(HomePage.burgerMenu).toBeDisplayed();
-        await HomePage.burgerMenu.click();
-        await HomePage.burgerMenu.click();
     })
 });
