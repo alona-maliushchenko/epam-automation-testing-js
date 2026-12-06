@@ -7,8 +7,8 @@ class HomePage extends Page {
     get logo() {
         return $('div.header__logo-container a');
     }
-    get burgerMenu(){
-        return $('.hamburger-menu-ui');
+    get burgerMenu() {
+        return $('.hamburger-menu__button');
     }
     get navigationMenu() {
         return $('div.os-content');
