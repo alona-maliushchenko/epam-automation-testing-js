@@ -1,4 +1,3 @@
-
 Feature: EPAM website pages
 
   As a website visitor
@@ -7,8 +6,10 @@ Feature: EPAM website pages
 
   Scenario Outline: Verify page heading
     Given the user opens the "<page>" page
+    Then the "<page>" page heading should be "<heading>"
 
     Examples:
       | page     | heading  |
       | Services | Services |
+      | Careers  | PARTNERS  |
 

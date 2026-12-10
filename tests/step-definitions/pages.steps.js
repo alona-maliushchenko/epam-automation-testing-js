@@ -19,12 +19,11 @@ Given('the user opens the {string} page', async (page) => {
     await selectedPage.open();
 });
 
-Then('the {string} heading should be displayed', async (heading) => {
-    const selectedPage = pages[heading];
+Then ('the {string} page heading should be {string}', async (page, heading) => {
+    const selectedPage = pages[page];
 
-    if (!selectedPage) {
-        throw new Error(`Page "${heading}" is not defined`);
+    if(!selectedPage) {
+        throw new Error(`Page "${page}" is not defined`);
     }
-
-    await expect(selectedPage.heading).toBeDisplayed();
-});
+    await expect(pages[page].heading).toHaveText(heading);
+})
