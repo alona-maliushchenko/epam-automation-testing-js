@@ -11,7 +11,20 @@ describe('EPAM Home page', () => {
 
     it('should open and close the burger menu', async () => {
         await HomePage.open();
+
+        // Open burger menu
         await HomePage.burgerMenu.click();
+        await expect(HomePage.navigationMenu).toBeDisplayed();
+
+        const links = await HomePage.navigationLinks;
+        await expect(links).toBeElementsArrayOfSize(5);
+        await expect(links[0]).toHaveText('Services');
+        await expect(links[1]).toHaveText('Industries');
+        await expect(links[2]).toHaveText('Insights');
+        await expect(links[3]).toHaveText('About');
+        await expect(links[4]).toHaveText('Careers');
+
+        //Close burger menu
         await HomePage.burgerMenu.click();
         await expect(HomePage.burgerMenu).toBeDisplayed();
     })
