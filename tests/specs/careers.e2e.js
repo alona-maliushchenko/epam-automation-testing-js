@@ -14,4 +14,10 @@ describe('EPAM Careers page', () => {
         await expect(CareersPage.searchJobButton).toBeDisplayed();
         await expect(CareersPage.searchJobButton).toHaveText('START YOUR SEARCH HERE');
     });
+    it('should display the job search button', async () => {
+        await CareersPage.open();
+
+        await expect(CareersPage.searchJobButton).toBeDisplayed();
+        await expect(CareersPage.searchJobButton).toHaveText('START YOUR SEARCH HERE');
+    });
 });

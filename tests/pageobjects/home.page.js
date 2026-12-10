@@ -13,6 +13,12 @@ class HomePage extends Page {
     get navigationMenu() {
         return $('div.os-content');
     }
+    get burgerMenuExpanded() {
+        return this.burgerMenu.getAttribute('aria-expanded');
+    }
+    get navigationDropdown() {
+        return $('div.hamburger-menu__dropdown-section');
+    }
     get navigationLinks() {
         return this.navigationMenu.$$('.hamburger-menu__item.item--collapsed');
     }
