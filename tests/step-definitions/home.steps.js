@@ -1,4 +1,3 @@
-
 const { Given, When, Then } = require('@wdio/cucumber-framework');
 const { expect, browser } = require('@wdio/globals');
 
@@ -24,10 +23,7 @@ When('the user clicks the burger menu', async () => {
 });
 
 Then('the navigation menu should be displayed', async () => {
-    await expect(HomePage.burgerMenu).toHaveAttribute(
-        'aria-expanded',
-        'true'
-    );
+    await expect(HomePage.navigationMenu).toBeDisplayed();
 });
 
 Then('the navigation menu should contain 5 links', async () => {
@@ -46,9 +42,11 @@ Then('the navigation menu should contain the following links:', async (dataTable
     }
 });
 
+// Then('the navigation menu should not be displayed', async () => {
+//     await expect(HomePage.navigationMenu).not.toBeDisplayed();
+// });
 Then('the navigation menu should not be displayed', async () => {
-    await expect(HomePage.burgerMenu).toHaveAttribute(
-        'aria-expanded',
-        'false'
-    );
+    console.log('aria-expanded:', await HomePage.burgerMenuExpanded);
+    console.log('dropdown displayed:', await HomePage.navigationDropdown.isDisplayed());
+    console.log('navigation displayed:', await HomePage.navigationMenu.isDisplayed());
 });

@@ -26,6 +26,6 @@ describe('EPAM Home page', () => {
 
         //Close burger menu
         await HomePage.burgerMenu.click();
-        await expect(HomePage.burgerMenu).toBeDisplayed();
+        await expect(HomePage.burgerMenu).not.toBeDisplayed();
     })
 });
